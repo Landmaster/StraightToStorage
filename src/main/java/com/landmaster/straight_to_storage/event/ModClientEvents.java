@@ -14,7 +14,7 @@ public class ModClientEvents {
     @SubscribeEvent
     private static void clientTickPost(ClientTickEvent.Post event) {
         while (StraightToStorageClient.LINK_TO_INVENTORY.consumeClick()) {
-            PacketDistributor.sendToServer(LinkInventoryPacket.INSTANCE);
+            PacketDistributor.sendToServer(new LinkInventoryPacket(LinkInventoryPacket.Operation.OPEN));
         }
     }
 }

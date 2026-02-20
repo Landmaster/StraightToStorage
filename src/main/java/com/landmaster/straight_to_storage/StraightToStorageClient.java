@@ -1,5 +1,6 @@
 package com.landmaster.straight_to_storage;
 
+import com.landmaster.straight_to_storage.menu.LinkInventoryScreen;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.neoforged.api.distmarker.Dist;
@@ -8,6 +9,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
@@ -31,5 +33,10 @@ public class StraightToStorageClient {
     @SubscribeEvent
     private static void registerKeyBinds(RegisterKeyMappingsEvent event) {
         event.register(LINK_TO_INVENTORY);
+    }
+
+    @SubscribeEvent
+    private static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(StraightToStorage.LINK_INVENTORY_MENU.get(), LinkInventoryScreen::new);
     }
 }

@@ -1,10 +1,17 @@
 {
   "enchantment.straight_to_storage.straight_to_storage": "Straight To Storage",
-  "key.straight_to_storage.link_to_inventory": "Link To Inventory",
+  "key.straight_to_storage.link_to_inventory": "Open Storage Link Menu",
   "key.categories.straight_to_storage.straight_to_storage": "Straight To Storage",
   "message.straight_to_storage.linked": "Linked to storage at %s",
-  "tooltip.straight_to_storage.linked": "Linked to storage at %s",
-  "tooltip.straight_to_storage.unlinked": "Unlinked (press Link To Inventory button to link to the inventory you are looking at)",
-  "tooltip.straight_to_storage.local": "(will work only in the same dimension)",
-  "tooltip.straight_to_storage.interdimensional": "(will work across dimensions)"
+  "tooltip.straight_to_storage.linked": "Linked to storage at %s (press \"Open Storage Link Menu\" key when held in hand for more options)",
+  "tooltip.straight_to_storage.unlinked": "Unlinked (press \"Open Storage Link Menu\" key when held in hand for more options)",
+  "tooltip.straight_to_storage.local": "(Will work only in the same dimension)",
+  "tooltip.straight_to_storage.interdimensional": "(Will work across dimensions)",
+  "tooltip.straight_to_storage.enabled": "Straight To Storage is §aenabled",
+  "tooltip.straight_to_storage.disabled": "Straight To Storage is §cdisabled",
+  "tooltip.straight_to_storage.link_inventory": "Link this tool to the storage container you are looking at; block and mob drops will go to this container if possible.",
+  "gui.straight_to_storage.storage_linking": "Storage Linking",
+  "gui.straight_to_storage.link_inventory": "Link To Selected Storage",
+  "gui.straight_to_storage.toggle_effect.enabled": "Enchantment is §aenabled",
+  "gui.straight_to_storage.toggle_effect.disabled": "Enchantment is §cdisabled"
 }

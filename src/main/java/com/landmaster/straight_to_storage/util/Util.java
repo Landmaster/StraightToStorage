@@ -10,6 +10,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import org.apache.commons.lang3.mutable.MutableObject;
 
 import javax.annotation.Nullable;
+import java.util.Optional;
 
 public class Util {
     public static StraightToStorageEffect.Magnitude getEffectMagnitude(ItemStack stack) {
@@ -33,17 +34,34 @@ public class Util {
         var level = (ServerLevel) wielder.level();
         for (var hand : InteractionHand.values()) {
             var stack = wielder.getItemInHand(hand);
-            var effectMagnitude = Util.getEffectMagnitude(stack);
-            if (effectMagnitude != StraightToStorageEffect.Magnitude.NONE) {
-                var target = stack.get(StraightToStorage.DESTINATION_CHEST);
-                if (target != null
-                        && (target.dimension() == level.dimension()
-                        || effectMagnitude == StraightToStorageEffect.Magnitude.INTERDIMENSIONAL)) {
+            if (stack.getOrDefault(StraightToStorage.EFFECT_ENABLED, true)) {
+                var effectMagnitude = Util.getEffectMagnitude(stack);
+                if (effectMagnitude != StraightToStorageEffect.Magnitude.NONE) {
+                    var target = stack.get(StraightToStorage.DESTINATION_CHEST);
+                    if (target != null
+                            && (target.dimension() == level.dimension()
+                            || effectMagnitude == StraightToStorageEffect.Magnitude.INTERDIMENSIONAL)) {
 
-                    return target.itemHandler(level.getServer());
+                        return target.itemHandler(level.getServer());
+                    }
                 }
             }
         }
         return null;
+    }
+
+    public static Optional<ItemStack> getStackWithEffect(LivingEntity wielder) {
+        for (var hand : InteractionHand.values()) {
+            var stack = wielder.getItemInHand(hand);
+            if (Util.getEffectMagnitude(stack) != StraightToStorageEffect.Magnitude.NONE) {
+                return Optional.of(stack);
+            }
+        }
+        return Optional.empty();
+    }
+
+    public static boolean isStackWithEffectEnabled(LivingEntity wielder) {
+        return getStackWithEffect(wielder).filter(stack -> stack.getOrDefault(StraightToStorage.EFFECT_ENABLED, true))
+                .isPresent();
     }
 }

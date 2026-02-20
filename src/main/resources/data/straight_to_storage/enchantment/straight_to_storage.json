@@ -2,7 +2,7 @@
   "description": {
     "translate": "enchantment.straight_to_storage.straight_to_storage"
   },
-  "supported_items": "#minecraft:enchantable/weapon",
+  "supported_items": "#straight_to_storage:enchantable/straight_to_storage",
   "weight": 1,
   "max_level": 2,
   "max_cost": {

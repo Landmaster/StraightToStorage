@@ -32,6 +32,10 @@ public class ModEvents {
                 tooltips.add(Component.translatable("tooltip.straight_to_storage.unlinked").withStyle(ChatFormatting.YELLOW));
             }
             tooltips.add(Component.translatable("tooltip.straight_to_storage." + effectMagnitude).withStyle(ChatFormatting.YELLOW));
+            tooltips.add(Component.translatable(
+                    stack.getOrDefault(StraightToStorage.EFFECT_ENABLED, true)
+                            ? "tooltip.straight_to_storage.enabled" : "tooltip.straight_to_storage.disabled"
+            ).withStyle(ChatFormatting.YELLOW));
         }
     }
 

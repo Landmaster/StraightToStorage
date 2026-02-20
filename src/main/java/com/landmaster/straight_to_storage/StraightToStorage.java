@@ -1,11 +1,16 @@
 package com.landmaster.straight_to_storage;
 
+import com.landmaster.straight_to_storage.menu.LinkInventoryMenu;
 import com.landmaster.straight_to_storage.network.LinkInventoryPacket;
 import com.landmaster.straight_to_storage.util.TargetInventory;
 import com.landmaster.straight_to_storage.util.StraightToStorageEffect;
 import com.mojang.logging.LogUtils;
+import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -32,18 +37,29 @@ public class StraightToStorage {
     );
     public static final DeferredRegister.DataComponents ENCHANTMENT_COMPONENT_TYPES =
             DeferredRegister.createDataComponents(Registries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, MODID);
+    public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(
+            Registries.MENU, MODID
+    );
 
     public static final Supplier<DataComponentType<TargetInventory>> DESTINATION_CHEST = DATA_COMPONENTS.registerComponentType(
             "destination_chest",
             builder -> builder.persistent(TargetInventory.CODEC).networkSynchronized(TargetInventory.STREAM_CODEC)
     );
+    public static final Supplier<DataComponentType<Boolean>> EFFECT_ENABLED = DATA_COMPONENTS.registerComponentType(
+            "effect_enabled",
+            builder -> builder.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL)
+    );
     public static final Supplier<DataComponentType<StraightToStorageEffect>> STRAIGHT_TO_STORAGE_EFFECT = ENCHANTMENT_COMPONENT_TYPES.registerComponentType(
             "straight_to_storage", builder -> builder.persistent(StraightToStorageEffect.CODEC)
+    );
+    public static final Supplier<MenuType<LinkInventoryMenu>> LINK_INVENTORY_MENU = MENU_TYPES.register(
+            "link_inventory", () -> new MenuType<>(LinkInventoryMenu::new, FeatureFlags.DEFAULT_FLAGS)
     );
 
     public StraightToStorage(IEventBus modEventBus, ModContainer modContainer) {
         DATA_COMPONENTS.register(modEventBus);
         ENCHANTMENT_COMPONENT_TYPES.register(modEventBus);
+        MENU_TYPES.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
