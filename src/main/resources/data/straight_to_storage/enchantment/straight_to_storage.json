@@ -1,0 +1,23 @@
+{
+  "description": {
+    "translate": "enchantment.straight_to_storage.straight_to_storage"
+  },
+  "supported_items": "#minecraft:enchantable/weapon",
+  "weight": 1,
+  "max_level": 2,
+  "max_cost": {
+    "base": 45,
+    "per_level_above_first": 9
+  },
+  "min_cost": {
+    "base": 2,
+    "per_level_above_first": 8
+  },
+  "anvil_cost": 8,
+  "slots": ["hand"],
+  "effects": {
+    "straight_to_storage:straight_to_storage": {
+      "interdimensionalLevelThreshold": 2
+    }
+  }
+}

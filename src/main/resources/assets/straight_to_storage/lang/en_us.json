@@ -1,0 +1,10 @@
+{
+  "enchantment.straight_to_storage.straight_to_storage": "Straight To Storage",
+  "key.straight_to_storage.link_to_inventory": "Link To Inventory",
+  "key.categories.straight_to_storage.straight_to_storage": "Straight To Storage",
+  "message.straight_to_storage.linked": "Linked to storage at %s",
+  "tooltip.straight_to_storage.linked": "Linked to storage at %s",
+  "tooltip.straight_to_storage.unlinked": "Unlinked (press Link To Inventory button to link to the inventory you are looking at)",
+  "tooltip.straight_to_storage.local": "(will work only in the same dimension)",
+  "tooltip.straight_to_storage.interdimensional": "(will work across dimensions)"
+}
